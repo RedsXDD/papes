@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'images/**'
+      - "images/**"
 
 jobs:
   generate:
@@ -19,7 +19,7 @@ jobs:
       - name: set up python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.13'
+          python-version: "3.13"
 
       - name: Update markdown gallery
         run: |
@@ -33,8 +33,9 @@ jobs:
 
           # commit only if there are changes
           if ! git diff --cached --quiet; then
-            git commit -m "chore: Update wallpaper gallery"
+            git commit -m "chore: update wallpaper gallery"
             git push
           else
             echo "No changes to commit."
           fi
+
